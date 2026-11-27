@@ -24,16 +24,17 @@ public class SistemaLocacao {
     private ArrayList<Locacao> locacoes = new ArrayList<>(); //historico de locações
 
     // Checklist de implementação
+    // CLIENTES
     // [x] cadastrarCliente(Cliente cliente) - Cadastrar um cliente.
     // [x] listaClientes() - Retornar os clientes cadastrados.
-
+    // EQUIPAMENTOS
     // [x] buscarEquipamento(String id) - Consultar um equipamento pelo código.
     // [x] listarEquipamentosDisponiveis() - Retornar somente equipamentos disponíveis.
     // [x] cadastrarEquipamento(Equipamento equipamento) - Cadastrar um equipamento.
     // [x] listaEquipamentos() - Retornar os equipamentos cadastrados.
     // [x] valorEquipamento(String id, int qtdDias) - Calcular o valor de um equipamento.
     // [x] verificaListaEquipamentos(ArrayList<String> idsEq) - Verificar a disponibilidade dos equipamentos.
-
+    // LOCAÇÕES
     // [x] historicoCliente(String cpf) - Consultar todas as locações de determinado cliente, inclusive encerradas.
     // [x] cadastrarLocacao(String cpf, int qtdDias, ArrayList<String> idsEq) - Cadastrar uma locação.
     // [x] buscarLocacao(String id) - Buscar uma locação pelo ID.
