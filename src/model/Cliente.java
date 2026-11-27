@@ -4,11 +4,13 @@ public class Cliente {
     private String cpf;
     private String nome;
     private String telefone;
+    private String email; //adicionado
 
-    public Cliente(String cpf, String nome, String telefone){
+    public Cliente(String cpf, String nome, String telefone, String email){
         this.cpf = cpf;
         this.nome = nome;
         this.telefone = telefone;
+        this.email = email; //adicionado
     }
 
     //metodo get
@@ -20,6 +22,9 @@ public class Cliente {
     }
     public String getTelefone(){
         return this.telefone;
+    }
+    public String getEmail(){ //adicionado
+        return this.email;
     }
 
     //toStrung é herdado implicitamente da class Object

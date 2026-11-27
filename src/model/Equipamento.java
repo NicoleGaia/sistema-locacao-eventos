@@ -28,6 +28,10 @@ public abstract class Equipamento {
         return this.id;
     }
 
+    public String getDescricao() { //adicionado
+        return this.descricao;
+    }
+
     public Double getValorDiaria(){
         return this.valorDiaria;
     }

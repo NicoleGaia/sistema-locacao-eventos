@@ -3,13 +3,16 @@ package model;
 import java.util.ArrayList;
 
 public class Locacao{
+    private String id; //adicionado
     private Cliente cliente;
-    private ArrayList<Equipamento> equipamentos = new ArrayList<>();
+    private ArrayList<Equipamento> equipamentos = new ArrayList<>(); //equipamentos de cada aluguel
     private int qtdDias;
     private boolean ativa;
+    private double valorMulta = 0.0; //adicionado para armazenar o valor da multa
 
     //construtor
-    public Locacao(Cliente cliente, int qtdDias){
+    public Locacao(String id, Cliente cliente, int qtdDias){
+        this.id = id; //adicionado
         this.cliente = cliente;
         this.qtdDias = qtdDias;
         this.ativa = true;
@@ -31,6 +34,10 @@ public class Locacao{
     }
 
     //metodos get e set
+    public String getId() { //adicionado
+        return id;
+    }
+
     public Cliente getCliente(){
         return cliente;
     }
@@ -44,6 +51,10 @@ public class Locacao{
         return equipamentos;
     }
 
+    public double getValorMulta() { //adicionado
+        return valorMulta;
+    }
+
     //metodo para encerrar Locacao
     public void encerrarLocacao(){
         this.ativa = false; //atualiza o status daquela locacao
@@ -51,5 +62,26 @@ public class Locacao{
         for(Equipamento eq : equipamentos){
             eq.setDisponivel(true);
         }
+    }
+
+    //metodo para calcular a multa
+    public double calcularMulta(int diasUso) { //adicioando
+        if(diasUso <= 0) {
+            throw new IllegalArgumentException("Dias de uso tem que ser maior que 0");
+        }
+
+        int diasAtraso = diasUso - qtdDias;
+
+        if (diasAtraso > 0) {
+            double valorMedioDiaria = calcularTotal() / qtdDias;
+            double valorAtraso = valorMedioDiaria * diasAtraso;
+            double valorMulta = valorAtraso * 1.30;
+
+            this.valorMulta = valorMulta;
+            return valorMulta;
+        }
+
+        this.valorMulta = 0.0;
+        return 0.0;
     }
 }
