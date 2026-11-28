@@ -51,7 +51,7 @@ public class Main {
 
     //janela principal com painel
     private final JFrame janela = new JFrame("Sistema de Locação de Equipamentos para Eventos");
-    private final JPanel painel = new JPanel(new GridLayout(5, 3, 10, 10)); //grid do painel em 5 linhas e 3 colunas
+    private final JPanel painel = new JPanel(new GridLayout(7, 3, 10, 10)); //grid do painel em 5 linhas e 3 colunas
     private final JButton clientes = new JButton("Clientes");
     private final JButton equipamentos = new JButton("Equipamentos");
     private final JButton locacoes = new JButton("Locações");
@@ -74,9 +74,18 @@ public class Main {
         painel.add(new JLabel(""));
 
         painel.add(new JLabel(""));
+        painel.add(new JLabel(""));
+        painel.add(new JLabel(""));
+
+        painel.add(new JLabel(""));
         painel.add(equipamentos);
         equipamentos.addActionListener(e -> new TelaEquipamentos(sistemaLocacao));//cria a tela de equipamentos e compartilha a instância
         painel.add(new JLabel(""));
+
+        painel.add(new JLabel(""));
+        painel.add(new JLabel(""));
+        painel.add(new JLabel(""));
+
 
         painel.add(new JLabel(""));
         painel.add(locacoes);

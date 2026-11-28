@@ -7,11 +7,11 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
-import model.Cliente;
-
 import java.awt.GridLayout;
+
 import java.util.ArrayList;
-import java.awt.FlowLayout;
+
+import model.Cliente;
 
 import service.SistemaLocacao;
 
@@ -30,18 +30,36 @@ public class TelaClientes {
         janelaClientes.setSize(600, 400);
         janelaClientes.setLocationRelativeTo(null);
 
-        JPanel painelClientes = new JPanel(new FlowLayout());
+        JPanel painelClientes = new JPanel(new GridLayout(5, 3, 10, 10));
 
+        painelClientes.add(new JLabel(""));
+        painelClientes.add(new JLabel(""));
+        painelClientes.add(new JLabel(""));
+
+        painelClientes.add(new JLabel(""));
         JButton cadastrar = new JButton("Cadastrar Cliente");
         painelClientes.add(cadastrar);
         cadastrar.addActionListener(e -> {
             formCadastrarCliente();
         }); // método para abrir o form de cadastro
+        painelClientes.add(new JLabel(""));
+
+        painelClientes.add(new JLabel(""));
+        painelClientes.add(new JLabel(""));
+        painelClientes.add(new JLabel(""));
+
+        painelClientes.add(new JLabel(""));
         JButton consultar = new JButton("Consultar Clientes");
+        painelClientes.add(consultar);
         consultar.addActionListener(e -> {
             consultarClientes();
         });
-        painelClientes.add(consultar);
+        painelClientes.add(new JLabel(""));
+
+        painelClientes.add(new JLabel(""));
+        painelClientes.add(new JLabel(""));
+        painelClientes.add(new JLabel(""));
+
 
         janelaClientes.add(painelClientes);
 
