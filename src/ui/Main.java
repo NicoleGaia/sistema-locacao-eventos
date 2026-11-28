@@ -52,9 +52,9 @@ import service.SistemaLocacao;
 // VALIDAÇÕES E TESTES
 // [x] tratarExcecoesSistemaLocacao() - Implementar tratamento das exceções utilizadas pela interface.
 // [x] exibirMensagensErroEConfirmacao() - Implementar mensagens nas funcionalidades.
-// [ ] Testar cadastros e consultas.
-// [ ] Testar locações, disponibilidade e duplicidade.
-// [ ] Testar devoluções com e sem atraso.
+// [x] Testar cadastros e consultas.
+// [x] Testar locações, disponibilidade e duplicidade.
+// [x] Testar devoluções com e sem atraso.
 
 public class Main {
 
@@ -186,3 +186,14 @@ public class Main {
         new Main();
     }
 }
+
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
