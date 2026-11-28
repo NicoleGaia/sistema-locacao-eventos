@@ -33,7 +33,7 @@ public class TelaEquipamentos {
         janelaEquipamentos.setSize(600, 400);
         janelaEquipamentos.setLocationRelativeTo(null);
 
-        JPanel painelEquipamentos = new JPanel(new GridLayout(9, 3, 10, 10));
+        JPanel painelEquipamentos = new JPanel(new GridLayout(11, 3, 10, 10));
 
         painelEquipamentos.add(new JLabel(""));
         painelEquipamentos.add(new JLabel(""));
@@ -80,6 +80,18 @@ public class TelaEquipamentos {
         painelEquipamentos.add(listarDisponiveis);
         listarDisponiveis.addActionListener(e -> {
             listarDisponiveis();
+        });
+        painelEquipamentos.add(new JLabel(""));
+
+        painelEquipamentos.add(new JLabel(""));
+        painelEquipamentos.add(new JLabel(""));
+        painelEquipamentos.add(new JLabel(""));
+
+        painelEquipamentos.add(new JLabel(""));
+        JButton consultarValor = new JButton("Consultar Valor por Dias");
+        painelEquipamentos.add(consultarValor);
+        consultarValor.addActionListener(e -> {
+            formConsultarValorEquipamento();
         });
         painelEquipamentos.add(new JLabel(""));
 
@@ -530,5 +542,75 @@ public class TelaEquipamentos {
 
         janelaDisponiveis.add(painelDisponiveis);
         janelaDisponiveis.setVisible(true);
+    }
+
+    // método para janela para consultar o valor de locação de um equipamento por
+    // dias
+    public void formConsultarValorEquipamento() {
+        JFrame janelaConsulta = new JFrame("Consultar Valor do Equipamento");
+        janelaConsulta.setSize(600, 350);
+        janelaConsulta.setLocationRelativeTo(null);
+
+        JPanel painelConsulta = new JPanel(new GridLayout(6, 4, 10, 10));
+
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+
+        painelConsulta.add(new JLabel(""));
+        JTextField id = new JTextField(15);
+        painelConsulta.add(new JLabel("CÓDIGO:"));
+        painelConsulta.add(id);
+        painelConsulta.add(new JLabel(""));
+
+        painelConsulta.add(new JLabel(""));
+        JTextField dias = new JTextField(15);
+        painelConsulta.add(new JLabel("DIAS:"));
+        painelConsulta.add(dias);
+        painelConsulta.add(new JLabel(""));
+
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+        JButton consultar = new JButton("Consultar");
+        painelConsulta.add(consultar);
+        consultar.addActionListener(e -> {
+            try {
+                // recupera os dados informados
+                String idEquipamento = id.getText().trim();
+                int qtdDias = Integer.parseInt(dias.getText());
+
+                // consulta o valor do equipamento por polimorfismo
+                Double valor = sistemaLocacao.valorEquipamento(idEquipamento, qtdDias);
+
+                JOptionPane.showMessageDialog(janelaConsulta,
+                        "Valor da locação: R$ " + String.format("%.2f", valor));
+
+                // limpa os campos
+                id.setText("");
+                dias.setText("");
+
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(janelaConsulta,
+                        "A quantidade de dias deve ser um número!");
+
+            } catch (EntidadeNaoEncontradaException | IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(janelaConsulta, ex.getMessage());
+            }
+        });
+        painelConsulta.add(new JLabel(""));
+
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+        painelConsulta.add(new JLabel(""));
+
+        janelaConsulta.add(painelConsulta);
+        janelaConsulta.setVisible(true);
     }
 }
