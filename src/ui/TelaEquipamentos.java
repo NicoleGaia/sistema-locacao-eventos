@@ -428,7 +428,7 @@ public class TelaEquipamentos {
     // método para janela para listar todos os equipamentos
     public void listarEquipamentos() {
         JFrame janelaLista = new JFrame("Lista de Equipamentos");
-        janelaLista.setSize(700, 400);
+        janelaLista.setSize(1100, 400);
         janelaLista.setLocationRelativeTo(null);
 
         // array que recebe todos equipamentos por polimorfismo
@@ -439,17 +439,45 @@ public class TelaEquipamentos {
             return;
         }
 
-        JPanel painelLista = new JPanel(new GridLayout(0, 4, 10, 10));
+        JPanel painelLista = new JPanel(new GridLayout(0, 6, 10, 10));
 
         painelLista.add(new JLabel("CÓDIGO"));
+        painelLista.add(new JLabel("CATEGORIA"));
         painelLista.add(new JLabel("DESCRIÇÃO"));
         painelLista.add(new JLabel("DIÁRIA"));
+        painelLista.add(new JLabel("CARACTERÍSTICAS"));
         painelLista.add(new JLabel("DISPONÍVEL"));
 
         for (Equipamento eq : equipamentos) {
+
+            String categoria = "";
+            String caracteristicas = "";
+
+            // identifica as características específicas para exibir
+            if (eq instanceof EquipamentoSom) {
+                EquipamentoSom som = (EquipamentoSom) eq;
+                categoria = "Som";
+                caracteristicas = som.getPotencia() + " W, "
+                        + som.getQtdAudio() + " canais";
+
+            } else if (eq instanceof EquipamentoIluminacao) {
+                EquipamentoIluminacao iluminacao = (EquipamentoIluminacao) eq;
+                categoria = "Iluminação";
+                caracteristicas = iluminacao.getTipoIluminacao() + ", "
+                        + iluminacao.getPotencia() + " W";
+
+            } else if (eq instanceof EquipamentoProjecao) {
+                EquipamentoProjecao projecao = (EquipamentoProjecao) eq;
+                categoria = "Projeção";
+                caracteristicas = projecao.getResolucao() + ", "
+                        + projecao.getLuminosidade() + " lúmens";
+            }
+
             painelLista.add(new JLabel(eq.getId()));
+            painelLista.add(new JLabel(categoria));
             painelLista.add(new JLabel(eq.getDescricao()));
-            painelLista.add(new JLabel(String.valueOf(eq.getValorDiaria())));
+            painelLista.add(new JLabel(String.format("R$ %.2f", eq.getValorDiaria())));
+            painelLista.add(new JLabel(caracteristicas));
             painelLista.add(new JLabel(eq.getDisponivel() ? "Sim" : "Não"));
         }
 
@@ -490,12 +518,36 @@ public class TelaEquipamentos {
                 // busca o equipamento cadastrado pelo código
                 Equipamento equipamento = sistemaLocacao.buscarEquipamento(codigo.getText());
 
-                // exibe os dados do equipamento em uma janela de diálogo
+                // monta os dados do equipamento para exibir
                 String resultado = "Código: " + equipamento.getId() +
                         "\nDescrição: " + equipamento.getDescricao() +
-                        "\nValor da diária: R$ " + equipamento.getValorDiaria() +
+                        "\nValor da diária: R$ " + String.format("%.2f", equipamento.getValorDiaria()) +
                         "\nDisponível: " + (equipamento.getDisponivel() ? "Sim" : "Não");
 
+                // identifica as características para exibir
+                if (equipamento instanceof EquipamentoSom) {
+                    EquipamentoSom som = (EquipamentoSom) equipamento;
+
+                    resultado += "\nCategoria: Som" +
+                            "\nPotência: " + som.getPotencia() + " W" +
+                            "\nCanais de áudio: " + som.getQtdAudio();
+
+                } else if (equipamento instanceof EquipamentoIluminacao) {
+                    EquipamentoIluminacao iluminacao = (EquipamentoIluminacao) equipamento;
+
+                    resultado += "\nCategoria: Iluminação" +
+                            "\nTipo: " + iluminacao.getTipoIluminacao() +
+                            "\nPotência: " + iluminacao.getPotencia() + " W";
+
+                } else if (equipamento instanceof EquipamentoProjecao) {
+                    EquipamentoProjecao projecao = (EquipamentoProjecao) equipamento;
+
+                    resultado += "\nCategoria: Projeção" +
+                            "\nResolução: " + projecao.getResolucao() +
+                            "\nLuminosidade: " + projecao.getLuminosidade() + " lúmens";
+                }
+
+                // exibe os dados do equipamento em um dialog
                 JOptionPane.showMessageDialog(janelaConsulta, resultado);
 
             } catch (EntidadeNaoEncontradaException ex) {

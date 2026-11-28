@@ -12,42 +12,42 @@ public abstract class Equipamento {
     private Double valorDiaria;
     private boolean disponivel;
 
-    //construtor
-    public Equipamento(String id, String descricao, Double valorDiaria){
+    // construtor
+    public Equipamento(String id, String descricao, Double valorDiaria) {
         this.id = id;
         this.descricao = descricao;
-        this.valorDiaria = valorDiaria; //att
-        disponivel = true; //ñ é passado como parÂmetro pq já tem regra dizendo que inicia true
+        setValorDiaria(valorDiaria); // att //MODIFICADO
+        disponivel = true; // ñ é passado como parÂmetro pq já tem regra dizendo que inicia true
     }
 
-    //metodo abstrato de cálculo -> o corpo do metodo depende da classe filha
+    // metodo abstrato de cálculo -> o corpo do metodo depende da classe filha
     public abstract Double calcularDiaria(int quantidadeDias);
 
-    //metodos get(retorna) e set(modifica com "autorização")
-    public String getId(){
+    // metodos get(retorna) e set(modifica com "autorização")
+    public String getId() {
         return this.id;
     }
 
-    public String getDescricao() { //adicionado
+    public String getDescricao() { // adicionado
         return this.descricao;
     }
 
-    public Double getValorDiaria(){
+    public Double getValorDiaria() {
         return this.valorDiaria;
     }
 
-    public boolean getDisponivel(){
+    public boolean getDisponivel() {
         return this.disponivel;
     }
 
-    public void setValorDiaria(Double valor){
-        if(valor<0){
-            throw new IllegalArgumentException("Valor Inválido: valor da diário negativo!");
+    public void setValorDiaria(Double valor) {
+        if (valor == null || valor <= 0) { // MODIFICADO
+            throw new IllegalArgumentException("Valor Inválido: valor da diária deve ser maior que zero!");
         }
         this.valorDiaria = valor;
     }
 
-    public void setDisponivel(boolean disponivel){
+    public void setDisponivel(boolean disponivel) {
         this.disponivel = disponivel;
     }
 }

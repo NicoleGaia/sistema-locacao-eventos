@@ -2,10 +2,17 @@ package ui;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+
+import model.Cliente;
+import model.EquipamentoIluminacao;
+import model.EquipamentoProjecao;
+import model.EquipamentoSom;
+
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
 import java.awt.GridLayout;
+import java.util.ArrayList;
 
 import service.SistemaLocacao;
 
@@ -29,7 +36,7 @@ import service.SistemaLocacao;
 // [x] listarEquipamentos() - Implementar listagem de equipamentos.
 // [x] buscarEquipamentoPorCodigo() - Implementar consulta por código.
 // [x] listarEquipamentosDisponiveis() - Implementar listagem de equipamentos disponíveis.
-// [ ] consultarValorIndividualEquipamento() - Implementar consulta do valor individual.
+// [x] consultarValorIndividualEquipamento() - Implementar consulta do valor individual.
 
 // LOCAÇÕES
 // [x] criarFormularioLocacao() - Criar formulário para registrar locações.
@@ -45,9 +52,9 @@ import service.SistemaLocacao;
 // VALIDAÇÕES E TESTES
 // [x] tratarExcecoesSistemaLocacao() - Implementar tratamento das exceções utilizadas pela interface.
 // [x] exibirMensagensErroEConfirmacao() - Implementar mensagens nas funcionalidades.
-// [ ] testarCadastrosEConsultas() - Testar cadastros e consultas.
-// [ ] testarLocacoesDisponibilidadeEDuplicidade() - Testar locações, disponibilidade e duplicidade.
-// [ ] testarDevolucoesComESemAtraso() - Testar devoluções com e sem atraso.
+// [ ] Testar cadastros e consultas.
+// [ ] Testar locações, disponibilidade e duplicidade.
+// [ ] Testar devoluções com e sem atraso.
 
 public class Main {
 
@@ -68,6 +75,8 @@ public class Main {
         janela.setSize(800, 600); // tamanho da janela
         janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         janela.setLocationRelativeTo(null);
+
+        carregarDadosTeste();
 
         // preenchimento do grid, linha -> coluna
         painel.add(new JLabel("")); // preenche com espaço em branco
@@ -107,6 +116,70 @@ public class Main {
         janela.add(painel); // adiciona o painel a janela
 
         janela.setVisible(true); // exibe a janela
+
+    }
+
+    // carga inicial de dados para testar a interface
+    private void carregarDadosTeste() {
+
+        // clientes
+        sistemaLocacao.cadastrarCliente(
+                new Cliente("12345678900", "João Silva", "34999990001", "joao@email.com"));
+        sistemaLocacao.cadastrarCliente(
+                new Cliente("98765432100", "Maria Souza", "34999990002", "maria@email.com"));
+        sistemaLocacao.cadastrarCliente(
+                new Cliente("11122233344", "Carlos Oliveira", "34999990003", "carlos@email.com"));
+
+        // equipamentos de som
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoSom("SOM01", "Caixa de som", 100.0, 500, 2));
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoSom("SOM02", "Mesa de som", 150.0, 800, 8));
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoSom("SOM03", "Sistema de som", 250.0, 2000, 16));
+
+        // equipamentos de iluminação
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoIluminacao("ILU01", "Painel LED", 80.0, "LED", 150));
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoIluminacao("ILU02", "Refletor de palco", 60.0, "Refletor", 300));
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoIluminacao("ILU03", "Laser para eventos", 120.0, "Laser", 500));
+
+        // equipamentos de projeção
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoProjecao("PRO01", "Projetor básico", 90.0, "HD", 2000));
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoProjecao("PRO02", "Projetor multimídia", 150.0, "Full HD", 3500));
+        sistemaLocacao.cadastrarEquipamento(
+                new EquipamentoProjecao("PRO03", "Projetor profissional", 300.0, "4K", 5000));
+
+        try {
+            // locação 1: João - ativa
+            ArrayList<String> equipamentosJoao = new ArrayList<>();
+            equipamentosJoao.add("SOM01");
+            equipamentosJoao.add("ILU01");
+            sistemaLocacao.cadastrarLocacao(
+                    "12345678900", 3, equipamentosJoao);
+
+            // locação 2: Maria - ativa
+            ArrayList<String> equipamentosMaria = new ArrayList<>();
+            equipamentosMaria.add("PRO02");
+            equipamentosMaria.add("SOM03");
+            sistemaLocacao.cadastrarLocacao(
+                    "98765432100", 5, equipamentosMaria);
+
+            // locação 3: Carlos - encerrada
+            ArrayList<String> equipamentosCarlos = new ArrayList<>();
+            equipamentosCarlos.add("ILU03");
+            equipamentosCarlos.add("PRO01");
+            sistemaLocacao.cadastrarLocacao(
+                    "11122233344", 2, equipamentosCarlos);
+            sistemaLocacao.encerrarLocacao("LOC003", 3);
+
+        } catch (Exception ex) {
+            System.out.println("Erro ao carregar locações de teste: " + ex.getMessage());
+        }
     }
 
     public static void main(String[] args) {

@@ -447,7 +447,7 @@ public class TelaLocacoes {
 
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(janelaDevolucao,
-                        "A quantidade de dias deve ser um número inteiro!");
+                        "A quantidade de dias deve ser um número!");
 
             } catch (EntidadeNaoEncontradaException | IllegalArgumentException | IllegalStateException ex) {
                 JOptionPane.showMessageDialog(janelaDevolucao, ex.getMessage());
