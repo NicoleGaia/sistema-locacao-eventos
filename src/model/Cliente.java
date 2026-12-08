@@ -4,11 +4,12 @@ public class Cliente {
     private String cpf;
     private String nome;
     private String telefone;
-    private String email; // adicionado
+    private String email;
 
     public Cliente(String cpf, String nome, String telefone, String email) {
 
         // valida os campos obrigatórios
+        // trim().isEmpty() evita strings vazias ou formadas apenas por espaços em branco
         if (cpf == null || cpf.trim().isEmpty()) {
             throw new IllegalArgumentException("CPF é obrigatório");
         }
@@ -28,7 +29,7 @@ public class Cliente {
         this.cpf = cpf;
         this.nome = nome;
         this.telefone = telefone;
-        this.email = email; // adicionado
+        this.email = email;
     }
 
     // metodo get

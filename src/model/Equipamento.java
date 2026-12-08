@@ -16,7 +16,7 @@ public abstract class Equipamento {
     public Equipamento(String id, String descricao, Double valorDiaria) {
         this.id = id;
         this.descricao = descricao;
-        setValorDiaria(valorDiaria); // att //MODIFICADO
+        setValorDiaria(valorDiaria); // usa setter p/ aplicar a validação de valor >0
         disponivel = true; // ñ é passado como parÂmetro pq já tem regra dizendo que inicia true
     }
 
@@ -40,8 +40,9 @@ public abstract class Equipamento {
         return this.disponivel;
     }
 
+    //valida valor da diária => não nulo e positivo
     public void setValorDiaria(Double valor) {
-        if (valor == null || valor <= 0) { // MODIFICADO
+        if (valor == null || valor <= 0) {
             throw new IllegalArgumentException("Valor Inválido: valor da diária deve ser maior que zero!");
         }
         this.valorDiaria = valor;
