@@ -3,7 +3,7 @@ package model;
 import java.util.ArrayList;
 
 public class Locacao{
-    private String id; //adicionado
+    private String id;
     private Cliente cliente;
     private ArrayList<Equipamento> equipamentos = new ArrayList<>(); //equipamentos de cada aluguel
     private int qtdDias;
@@ -12,7 +12,7 @@ public class Locacao{
 
     //construtor
     public Locacao(String id, Cliente cliente, int qtdDias){
-        this.id = id; //adicionado
+        this.id = id;
         this.cliente = cliente;
         this.qtdDias = qtdDias;
         this.ativa = true;
@@ -28,12 +28,12 @@ public class Locacao{
     public Double calcularTotal(){
         Double valorTotal = 0.0;
         for(Equipamento eq : equipamentos){
-            valorTotal += eq.calcularDiaria(this.qtdDias);
+            valorTotal += eq.calcularDiaria(this.qtdDias); //aqui ligaçaõ dinamica: o metodo é calc corretamente de acordo com o tipo de equipamento
         }
         return valorTotal;
     }
 
-    //metodos get e set
+    //metodos get e set para que service e ui consulte os dados encapsulados na classe
     public String getId() { //adicionado
         return id;
     }
@@ -73,7 +73,7 @@ public class Locacao{
         int diasAtraso = diasUso - qtdDias;
 
         if (diasAtraso > 0) {
-            double valorMedioDiaria = calcularTotal() / qtdDias;
+            double valorMedioDiaria = calcularTotal() / qtdDias; //valor médio pq cada tipo de eq. tem sua regra de diária
             double valorAtraso = valorMedioDiaria * diasAtraso;
             double valorMulta = valorAtraso * 1.30;
 

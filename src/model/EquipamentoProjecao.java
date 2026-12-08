@@ -8,7 +8,6 @@ public class EquipamentoProjecao extends Equipamento {
     public EquipamentoProjecao(String id, String descricao, Double valorDiaria, String resolucao, int luminosidade) {
         super(id, descricao, valorDiaria);
 
-        // adicionado
         // remove espaços antes e depois
         if (resolucao != null) {
             resolucao = resolucao.trim();

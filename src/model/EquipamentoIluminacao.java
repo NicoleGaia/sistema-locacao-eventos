@@ -14,7 +14,7 @@ public class EquipamentoIluminacao extends Equipamento {
             tipoIluminacao = tipoIluminacao.trim();
         }
 
-        // verifica se o tipo é permitido
+        // verifica se o tipo é permitido de acordo com a regra de negócio
         if (tipoIluminacao == null ||
                 (!tipoIluminacao.equalsIgnoreCase("LED") &&
                         !tipoIluminacao.equalsIgnoreCase("Refletor") &&
